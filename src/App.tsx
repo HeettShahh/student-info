@@ -11,12 +11,16 @@ import RoleSelection from "./pages/RoleSelection";
 import Signup from "./pages/Auth/Signup";
 import Login from "./pages/Auth/Login";
 import ProfileSetup from "./pages/Profile/ProfileSetup";
+import PublicProfile from "./pages/Profile/PublicProfile";
 import UnifiedApplication from "./pages/Application/UnifiedApplication";
 import JobFeed from "./pages/Jobs/JobFeed";
 import JobDetails from "./pages/Jobs/JobDetails";
 import EasyApply from "./pages/Jobs/EasyApply";
 import EmployerDashboard from "./pages/Employer/EmployerDashboard";
 import PostJob from "./pages/Employer/PostJob";
+import SkillVerification from "./pages/Skills/SkillVerification";
+import CompanyProfile from "./pages/Companies/CompanyProfile";
+import CareerInsights from "./pages/Career/CareerInsights";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,8 +39,9 @@ const App = () => (
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
             
-            {/* Profile Setup */}
+            {/* Profile */}
             <Route path="/profile/setup" element={<ProfileSetup />} />
+            <Route path="/profile" element={<PublicProfile />} />
             
             {/* Application */}
             <Route path="/application/create" element={<UnifiedApplication />} />
@@ -49,6 +54,13 @@ const App = () => (
             {/* Employer */}
             <Route path="/employer/dashboard" element={<EmployerDashboard />} />
             <Route path="/employer/post-job" element={<PostJob />} />
+            
+            {/* Skills & Career */}
+            <Route path="/skill-verification" element={<SkillVerification />} />
+            <Route path="/career-insights" element={<CareerInsights />} />
+            
+            {/* Companies */}
+            <Route path="/companies/:id" element={<CompanyProfile />} />
             
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
