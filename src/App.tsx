@@ -21,6 +21,8 @@ import PostJob from "./pages/Employer/PostJob";
 import SkillVerification from "./pages/Skills/SkillVerification";
 import CompanyProfile from "./pages/Companies/CompanyProfile";
 import CareerInsights from "./pages/Career/CareerInsights";
+import Notifications from "./pages/Notifications/Notifications";
+import RejectionFeedback from "./pages/Feedback/RejectionFeedback";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -61,6 +63,10 @@ const App = () => (
             
             {/* Companies */}
             <Route path="/companies/:id" element={<CompanyProfile />} />
+            
+            {/* Notifications & Feedback */}
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/applications/:applicationId/feedback" element={<RejectionFeedback />} />
             
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />

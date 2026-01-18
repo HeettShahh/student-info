@@ -8,7 +8,8 @@ import {
   Menu,
   Bell,
   Search,
-  MessageSquare
+  MessageSquare,
+  Settings
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -19,6 +20,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useState } from 'react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export const Navbar = () => {
   const { user, isAuthenticated, logout } = useUser();
@@ -76,6 +78,9 @@ export const Navbar = () => {
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
+                {/* Theme Toggle */}
+                <ThemeToggle />
+
                 {/* Search */}
                 <Button variant="ghost" size="icon" className="hidden md:flex">
                   <Search className="h-5 w-5" />
@@ -90,12 +95,14 @@ export const Navbar = () => {
                 </Button>
 
                 {/* Notifications */}
-                <Button variant="ghost" size="icon" className="relative">
-                  <Bell className="h-5 w-5" />
-                  <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-[10px] font-medium text-white flex items-center justify-center">
-                    5
-                  </span>
-                </Button>
+                <Link to="/notifications">
+                  <Button variant="ghost" size="icon" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-[10px] font-medium text-white flex items-center justify-center">
+                      5
+                    </span>
+                  </Button>
+                </Link>
 
                 {/* Profile Dropdown */}
                 <DropdownMenu>
