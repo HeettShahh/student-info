@@ -20,9 +20,14 @@ import EmployerDashboard from "./pages/Employer/EmployerDashboard";
 import PostJob from "./pages/Employer/PostJob";
 import SkillVerification from "./pages/Skills/SkillVerification";
 import CompanyProfile from "./pages/Companies/CompanyProfile";
+import CompaniesList from "./pages/Companies/CompaniesList";
 import CareerInsights from "./pages/Career/CareerInsights";
 import Notifications from "./pages/Notifications/Notifications";
 import RejectionFeedback from "./pages/Feedback/RejectionFeedback";
+import Settings from "./pages/Settings/Settings";
+import Messages from "./pages/Messages/Messages";
+import ApplicationsTracker from "./pages/Applications/ApplicationsTracker";
+import NetworkFeed from "./pages/Network/NetworkFeed";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,9 +49,11 @@ const App = () => (
             {/* Profile */}
             <Route path="/profile/setup" element={<ProfileSetup />} />
             <Route path="/profile" element={<PublicProfile />} />
+            <Route path="/profile/edit" element={<ProfileSetup />} />
             
             {/* Application */}
             <Route path="/application/create" element={<UnifiedApplication />} />
+            <Route path="/applications" element={<ApplicationsTracker />} />
             
             {/* Jobs */}
             <Route path="/jobs" element={<JobFeed />} />
@@ -56,17 +63,39 @@ const App = () => (
             {/* Employer */}
             <Route path="/employer/dashboard" element={<EmployerDashboard />} />
             <Route path="/employer/post-job" element={<PostJob />} />
+            <Route path="/employer/jobs/:id/applicants" element={<EmployerDashboard />} />
+            <Route path="/employer/candidates" element={<EmployerDashboard />} />
+            <Route path="/employer/analytics" element={<EmployerDashboard />} />
             
             {/* Skills & Career */}
             <Route path="/skill-verification" element={<SkillVerification />} />
             <Route path="/career-insights" element={<CareerInsights />} />
             
             {/* Companies */}
+            <Route path="/companies" element={<CompaniesList />} />
             <Route path="/companies/:id" element={<CompanyProfile />} />
             
-            {/* Notifications & Feedback */}
+            {/* Networking */}
+            <Route path="/network" element={<NetworkFeed />} />
+            
+            {/* Messages */}
+            <Route path="/messages" element={<Messages />} />
+            
+            {/* Notifications & Settings */}
             <Route path="/notifications" element={<Notifications />} />
+            <Route path="/settings" element={<Settings />} />
+            
+            {/* Feedback */}
             <Route path="/applications/:applicationId/feedback" element={<RejectionFeedback />} />
+
+            {/* Static Pages */}
+            <Route path="/about" element={<Landing />} />
+            <Route path="/contact" element={<Landing />} />
+            <Route path="/privacy" element={<Landing />} />
+            <Route path="/terms" element={<Landing />} />
+            <Route path="/pricing" element={<Landing />} />
+            <Route path="/enterprise" element={<Landing />} />
+            <Route path="/forgot-password" element={<Login />} />
             
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
