@@ -27,6 +27,8 @@ export const Footer = () => {
               <li><Link to="/companies" className="hover:text-foreground transition-colors">Companies</Link></li>
               <li><Link to="/career-insights" className="hover:text-foreground transition-colors">Career Insights</Link></li>
               <li><Link to="/skill-verification" className="hover:text-foreground transition-colors">Skill Verification</Link></li>
+              <li><Link to="/network" className="hover:text-foreground transition-colors">Network</Link></li>
+              <li><Link to="/applications" className="hover:text-foreground transition-colors">My Applications</Link></li>
             </ul>
           </div>
 
@@ -35,19 +37,19 @@ export const Footer = () => {
             <h4 className="font-semibold mb-4">For Employers</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link to="/employer/dashboard" className="hover:text-foreground transition-colors">Post Jobs</Link></li>
-              <li><Link to="/pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
-              <li><Link to="/enterprise" className="hover:text-foreground transition-colors">Enterprise</Link></li>
+              <li><Link to="/employer/dashboard" className="hover:text-foreground transition-colors">Dashboard</Link></li>
+              <li><Link to="/companies" className="hover:text-foreground transition-colors">Company Directory</Link></li>
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h4 className="font-semibold mb-4">Account</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/about" className="hover:text-foreground transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="hover:text-foreground transition-colors">Contact</Link></li>
-              <li><Link to="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link></li>
+              <li><Link to="/profile" className="hover:text-foreground transition-colors">My Profile</Link></li>
+              <li><Link to="/messages" className="hover:text-foreground transition-colors">Messages</Link></li>
+              <li><Link to="/notifications" className="hover:text-foreground transition-colors">Notifications</Link></li>
+              <li><Link to="/settings" className="hover:text-foreground transition-colors">Settings</Link></li>
             </ul>
           </div>
         </div>

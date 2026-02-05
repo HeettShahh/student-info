@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/contexts/UserContext';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { 
   Briefcase, 
   User, 
@@ -9,7 +10,12 @@ import {
   Bell,
   Search,
   MessageSquare,
-  Settings
+  Settings,
+  FileText,
+  Building2,
+  TrendingUp,
+  Users,
+  Award
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -20,7 +26,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useState } from 'react';
-import { ThemeToggle } from '@/components/ThemeToggle';
 
 export const Navbar = () => {
   const { user, isAuthenticated, logout } = useUser();
@@ -57,6 +62,11 @@ export const Navbar = () => {
                   Companies
                 </Button>
               </Link>
+              <Link to="/network">
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+                  Network
+                </Button>
+              </Link>
               {user?.role !== 'employer' && (
                 <Link to="/career-insights">
                   <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
@@ -75,24 +85,25 @@ export const Navbar = () => {
           )}
 
           {/* Right Side */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
             {isAuthenticated ? (
               <>
-                {/* Theme Toggle */}
-                <ThemeToggle />
-
                 {/* Search */}
                 <Button variant="ghost" size="icon" className="hidden md:flex">
                   <Search className="h-5 w-5" />
                 </Button>
 
                 {/* Messages */}
-                <Button variant="ghost" size="icon" className="hidden md:flex relative">
-                  <MessageSquare className="h-5 w-5" />
-                  <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-accent text-[10px] font-medium text-white flex items-center justify-center">
-                    3
-                  </span>
-                </Button>
+                <Link to="/messages">
+                  <Button variant="ghost" size="icon" className="relative">
+                    <MessageSquare className="h-5 w-5" />
+                    <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-accent text-[10px] font-medium text-white flex items-center justify-center">
+                      3
+                    </span>
+                  </Button>
+                </Link>
 
                 {/* Notifications */}
                 <Link to="/notifications">
@@ -116,7 +127,7 @@ export const Navbar = () => {
                       </Avatar>
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuContent align="end" className="w-64">
                     <div className="flex items-center gap-3 p-3">
                       <Avatar className="h-10 w-10">
                         <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-white">
@@ -136,9 +147,28 @@ export const Navbar = () => {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/profile/edit" className="cursor-pointer">
-                        <User className="mr-2 h-4 w-4" />
-                        Edit Profile
+                      <Link to="/applications" className="cursor-pointer">
+                        <FileText className="mr-2 h-4 w-4" />
+                        My Applications
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/skill-verification" className="cursor-pointer">
+                        <Award className="mr-2 h-4 w-4" />
+                        Skill Verification
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/career-insights" className="cursor-pointer">
+                        <TrendingUp className="mr-2 h-4 w-4" />
+                        Career Insights
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link to="/settings" className="cursor-pointer">
+                        <Settings className="mr-2 h-4 w-4" />
+                        Settings
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -177,14 +207,35 @@ export const Navbar = () => {
           <div className="md:hidden border-t py-4 animate-slide-up">
             <div className="flex flex-col gap-2">
               <Link to="/jobs" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="ghost" className="w-full justify-start">Jobs</Button>
+                <Button variant="ghost" className="w-full justify-start">
+                  <Briefcase className="mr-2 h-4 w-4" />
+                  Jobs
+                </Button>
               </Link>
               <Link to="/companies" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="ghost" className="w-full justify-start">Companies</Button>
+                <Button variant="ghost" className="w-full justify-start">
+                  <Building2 className="mr-2 h-4 w-4" />
+                  Companies
+                </Button>
+              </Link>
+              <Link to="/network" onClick={() => setMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start">
+                  <Users className="mr-2 h-4 w-4" />
+                  Network
+                </Button>
+              </Link>
+              <Link to="/applications" onClick={() => setMobileMenuOpen(false)}>
+                <Button variant="ghost" className="w-full justify-start">
+                  <FileText className="mr-2 h-4 w-4" />
+                  My Applications
+                </Button>
               </Link>
               {user?.role !== 'employer' && (
                 <Link to="/career-insights" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start">Career Insights</Button>
+                  <Button variant="ghost" className="w-full justify-start">
+                    <TrendingUp className="mr-2 h-4 w-4" />
+                    Career Insights
+                  </Button>
                 </Link>
               )}
               {user?.role === 'employer' && (
