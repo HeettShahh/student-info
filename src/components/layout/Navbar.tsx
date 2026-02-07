@@ -53,37 +53,29 @@ export const Navbar = () => {
           {isAuthenticated && (
             <div className="hidden md:flex items-center gap-1">
               <Link to="/jobs">
-                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                  Jobs
-                </Button>
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Jobs</Button>
               </Link>
               <Link to="/companies">
-                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                  Companies
-                </Button>
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Companies</Button>
               </Link>
               <Link to="/network">
-                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                  Network
-                </Button>
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Network</Button>
+              </Link>
+              <Link to="/communities">
+                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Communities</Button>
               </Link>
               {user?.role !== 'employer' && (
                 <Link to="/career-insights">
-                  <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                    Career Insights
-                  </Button>
+                  <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Career Insights</Button>
                 </Link>
               )}
               {user?.role === 'employer' && (
                 <Link to="/employer/dashboard">
-                  <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                    Dashboard
-                  </Button>
+                  <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Dashboard</Button>
                 </Link>
               )}
             </div>
           )}
-
           {/* Right Side */}
           <div className="flex items-center gap-2">
             <ThemeToggle />
