@@ -12,6 +12,7 @@ import Signup from "./pages/Auth/Signup";
 import Login from "./pages/Auth/Login";
 import ProfileSetup from "./pages/Profile/ProfileSetup";
 import PublicProfile from "./pages/Profile/PublicProfile";
+import ProfileEdit from "./pages/Profile/ProfileEdit";
 import UnifiedApplication from "./pages/Application/UnifiedApplication";
 import JobFeed from "./pages/Jobs/JobFeed";
 import JobDetails from "./pages/Jobs/JobDetails";
@@ -28,6 +29,7 @@ import Settings from "./pages/Settings/Settings";
 import Messages from "./pages/Messages/Messages";
 import ApplicationsTracker from "./pages/Applications/ApplicationsTracker";
 import NetworkFeed from "./pages/Network/NetworkFeed";
+import Communities from "./pages/Communities/Communities";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -49,7 +51,7 @@ const App = () => (
             {/* Profile */}
             <Route path="/profile/setup" element={<ProfileSetup />} />
             <Route path="/profile" element={<PublicProfile />} />
-            <Route path="/profile/edit" element={<ProfileSetup />} />
+            <Route path="/profile/edit" element={<ProfileEdit />} />
             
             {/* Application */}
             <Route path="/application/create" element={<UnifiedApplication />} />
@@ -75,8 +77,10 @@ const App = () => (
             <Route path="/companies" element={<CompaniesList />} />
             <Route path="/companies/:id" element={<CompanyProfile />} />
             
-            {/* Networking */}
+            {/* Networking & Communities */}
             <Route path="/network" element={<NetworkFeed />} />
+            <Route path="/communities" element={<Communities />} />
+            <Route path="/communities/:id" element={<Communities />} />
             
             {/* Messages */}
             <Route path="/messages" element={<Messages />} />
